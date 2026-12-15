@@ -6,7 +6,9 @@ import {
   ThemeToggle,
 } from "@/components/controls";
 import { Figure } from "@/components/figure";
-import { certifications, experience, profile, projects, skills } from "@/content";
+import { TechIcon } from "@/components/icons";
+import { ProjectMark } from "@/components/marks";
+import { certifications, experience, profile, projects, skills, trayCards } from "@/content";
 
 const container = "mx-auto w-full max-w-6xl px-5 sm:px-8";
 
@@ -78,12 +80,11 @@ export default function Home() {
           </div>
           <figure className="border border-lo">
             <Figure
-              name="terrain"
-              play
-              label="Eighty-one pillars on a plinth that rise around the pointer."
+              name="contour"
+              label="A field of contour lines; a ridge rises through it wherever the pointer moves."
             />
             <figcaption className="flex justify-between border-t border-lo px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-edge">
-              <span>fig. 00 — terrain</span>
+              <span>fig. 00 — contour field</span>
               <span>move the pointer</span>
             </figcaption>
           </figure>
@@ -94,7 +95,13 @@ export default function Home() {
           <SectionHead index="01" title="Skills & Stack" note={`${skills.reduce((n, s) => n + s.items.length, 0)} entries`} />
           <div className="grid gap-12 md:grid-cols-2">
             <figure className="order-2 border border-lo md:order-1">
-              <Figure name="keyboard" label="A sixty-key board; the key under the pointer sinks and its neighbours follow." />
+              <Figure
+                name="schematic"
+                label="A signal-flow schematic of the stack: languages feed UI, API and storage blocks that ship to the cloud; pointing at a block lights its wires."
+              />
+              <figcaption className="border-t border-lo px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-edge">
+                fig. 01 — signal flow
+              </figcaption>
             </figure>
             <dl className="order-1 flex flex-col md:order-2">
               {skills.map((s, i) => (
@@ -102,10 +109,18 @@ export default function Home() {
                   <span className="font-mono text-[11px] text-edge">{String(i + 1).padStart(2, "0")}</span>
                   <div>
                     <dt className="mb-2 text-sm">{s.group}</dt>
-                    <dd className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-edge">
-                      {s.items.map((it) => (
-                        <span key={it}>{it}</span>
-                      ))}
+                    <dd>
+                      <ul className="grid grid-cols-2 gap-px border border-lo bg-lo sm:grid-cols-3">
+                        {s.items.map((it) => (
+                          <li
+                            key={it}
+                            className="flex items-center gap-2.5 bg-plate px-3 py-2.5 font-mono text-xs text-edge transition-colors hover:text-hi"
+                          >
+                            <TechIcon name={it} className="size-[18px]" />
+                            {it}
+                          </li>
+                        ))}
+                      </ul>
                     </dd>
                   </div>
                 </div>
@@ -121,17 +136,24 @@ export default function Home() {
             {projects.map((p, i) => (
               <article key={p.title} className="group flex flex-col bg-plate">
                 <div className="border-b border-lo">
-                  <Figure name={p.figure} play label={p.figureLabel} />
+                  <Figure name={p.figure} label={p.figureLabel} />
                 </div>
                 <div className="flex flex-1 flex-col gap-4 p-6">
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-[11px] text-edge">P.{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="font-medium tracking-tight">{p.title}</h3>
+                  <div className="flex items-center gap-4">
+                    <ProjectMark name={p.mark} />
+                    <div className="flex flex-col gap-1">
+                      <span className="font-mono text-[11px] text-edge">P.{String(i + 1).padStart(2, "0")}</span>
+                      <h3 className="font-medium tracking-tight">{p.title}</h3>
+                    </div>
                   </div>
                   <p className="text-sm leading-relaxed text-edge">{p.description}</p>
                   <ul className="mt-auto flex flex-wrap gap-2" aria-label="Stack">
                     {p.stack.map((t) => (
-                      <li key={t} className="border border-lo px-2 py-0.5 font-mono text-[10px] text-edge">
+                      <li
+                        key={t}
+                        className="flex items-center gap-1.5 border border-lo px-2 py-1 font-mono text-[10px] text-edge"
+                      >
+                        <TechIcon name={t} className="size-3.5" />
                         {t}
                       </li>
                     ))}
@@ -179,9 +201,13 @@ export default function Home() {
               </div>
             </div>
             <figure className="self-start border border-lo">
-              <Figure name="riffle" label="A tray of eight index cards; point at one or use the left and right arrow keys to stand it up." />
+              <Figure
+                name="tray"
+                data={trayCards}
+                label="Index tray of experience and credentials. Point at a card, or focus here and use the arrow keys, to lift it."
+              />
               <figcaption className="border-t border-lo px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-edge">
-                fig. 03 — riffle · ← → to browse
+                fig. 03 — index tray · ← → to browse
               </figcaption>
             </figure>
           </div>
@@ -204,17 +230,15 @@ export default function Home() {
             </div>
           </div>
           <div className="mx-auto w-full max-w-sm">
-            <Figure name="plug" label="A plug on the floor that draws toward a wall socket as the pointer approaches." />
+            <Figure
+              name="carrier"
+              label="An oscilloscope trace; moving across changes its frequency and moving up or down changes its amplitude."
+            />
           </div>
         </div>
         <div className={`${container} flex justify-between border-t border-lo py-4 font-mono text-[10px] uppercase tracking-wider text-edge`}>
           <span>© 2026 {profile.name}</span>
-          <span>
-            figures:{" "}
-            <a href="https://hairline.lucasmarkes.com" className="underline decoration-mid underline-offset-2 hover:text-hi">
-              hairline
-            </a>
-          </span>
+          <span>Designed &amp; built from scratch</span>
         </div>
       </footer>
     </IntensityProvider>

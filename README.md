@@ -1,13 +1,14 @@
 # Syed Shamsheya — Portfolio
 
-Full-Stack Developer & AI Systems Builder. A minimalist, hairline-style developer portfolio with pointer-reactive SVG figures.
+Full-Stack Developer & AI Systems Builder. A minimalist, hairline-style developer portfolio with original, pointer-reactive canvas figures.
 
-**Stack:** Next.js (App Router) · TypeScript · Tailwind CSS · [`@lucasmarkes/hairline`](https://hairline.lucasmarkes.com)
+**Stack:** Next.js (App Router) · TypeScript · Tailwind CSS · HTML5 Canvas
 
 ## Features
 
 - Dark / light theme driven by six `--hairline-*` CSS tokens, saved per visitor
-- Interactive isometric figures (Terrain, Keyboard, Relay, Terminal, Branches, Exploded, Riffle, Plug)
+- Eight original interactive figures, written from scratch in `src/components/sketches.ts`: contour field, signal-flow schematic, index-card tray, pub/sub broadcast, editor, breadth-first search, responsive reflow and oscilloscope
+- Outline tech logos and isometric project marks
 - Page-wide `intensity` slider that tunes every figure in real time
 - Keyboard navigation, `prefers-reduced-motion` support, single-column mobile layout
 
