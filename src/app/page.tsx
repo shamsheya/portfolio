@@ -83,12 +83,12 @@ export default function Home() {
           </div>
           <figure className={`${fitScreen} border border-lo`}>
             <Figure
-              name="contour"
-              label="A field of contour lines; a ridge rises through it wherever the pointer moves."
+              name="penguin"
+              label="A cute chibi character in a penguin hoodie. Her eyes follow the pointer; bring it close and she smiles, blushes and waves."
             />
             <figcaption className="flex justify-between border-t border-lo px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-edge">
-              <span>fig. 00 — contour field</span>
-              <span>move the pointer</span>
+              <span>fig. 00 — penguin</span>
+              <span>say hi</span>
             </figcaption>
           </figure>
         </section>

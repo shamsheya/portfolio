@@ -1046,7 +1046,291 @@ const carrier = define<Record<string, never>>({
   },
 });
 
+/* ============================================================ 00 PENGUIN
+   A chibi character in a penguin hoodie. Her eyes follow the pointer, her
+   head tilts toward it, and when it comes close she beams, blushes, waves a
+   flipper and bounces; little hearts drift up. She blinks on her own. */
+
+function isLightTheme(plate: string) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(plate);
+  if (!m) return false;
+  const n = parseInt(m[1], 16);
+  return ((n >> 16) & 255) * 0.299 + ((n >> 8) & 255) * 0.587 + (n & 255) * 0.114 > 128;
+}
+
+type PenguinState = { tilt: Spring; happy: Spring; wave: Spring };
+
+const penguin = define<PenguinState>({
+  aspect: 5 / 4,
+  init: () => ({ tilt: { x: 0, v: 0 }, happy: { x: 0, v: 0 }, wave: { x: 0, v: 0 } }),
+  idle: (t, w, h) => [w * (0.5 + 0.34 * Math.sin(t * 0.33)), h * (0.42 + 0.22 * Math.sin(t * 0.51 + 0.8))],
+  draw(f) {
+    const { ctx, w, h, t, c, s } = f;
+    const light = isLightTheme(c.plate);
+    const fabric = light ? c.edge : c.lo; // the dark plush
+    const cream = light ? c.plate : c.edge; // face + belly
+    const creamLine = c.hi;
+    const ink = light ? c.hi : c.plate; // irises, mouth
+    const line = light ? c.hi : c.edge; // outlines
+    const shine = light ? c.plate : c.hi; // eye highlights
+    const accent = light ? c.mid : c.edge; // beak + feet
+
+    // unit space: 100 × 80, centred
+    const k = Math.min(w / 100, h / 80);
+    const ox = (w - 100 * k) / 2;
+    const oy = (h - 80 * k) / 2;
+    const ux = (f.px - ox) / k;
+    const uy = (f.py - oy) / k;
+
+    const near = Math.hypot(ux - 50, uy - 34) < 26 ? 1 : 0;
+    spring(s.happy, Math.max(near * f.presence, f.hovering ? 0.35 : 0.15), 60, f.dt);
+    const happy = clamp(s.happy.x, 0, 1);
+    spring(s.tilt, clamp((ux - 50) / 50, -1, 1) * (0.06 + 0.12 * f.intensity), 90, f.dt);
+    spring(s.wave, happy > 0.5 ? 1 : 0, 70, f.dt);
+
+    const bob = Math.sin(t * 2) * 0.5 + Math.abs(Math.sin(t * 7)) * -1.6 * Math.max(0, happy - 0.4) * (0.4 + f.intensity);
+    const blink = !f.reduced && (t + 2) % 3.8 < 0.13;
+
+    ctx.save();
+    ctx.translate(ox, oy);
+    ctx.scale(k, k);
+    ctx.lineWidth = c.stroke / k;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+
+    const shape = (fill: string, stroke: string, build: () => void) => {
+      ctx.beginPath();
+      build();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+    };
+    const ell = (x: number, y: number, rx: number, ry: number, rot = 0) => ctx.ellipse(x, y, rx, ry, rot, 0, TAU);
+
+    // floor
+    ctx.strokeStyle = c.lo;
+    ctx.beginPath();
+    ell(50, 75, 26, 2.6);
+    ctx.stroke();
+    ctx.setLineDash([0.8, 1.6]);
+    ctx.beginPath();
+    ell(50, 75, 34, 3.6);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.translate(0, bob);
+
+    // tail
+    shape(fabric, line, () => {
+      ctx.moveTo(64, 63);
+      ctx.quadraticCurveTo(76, 66, 81, 72);
+      ctx.quadraticCurveTo(72, 73, 64, 71);
+      ctx.closePath();
+    });
+
+    // left flipper (behind body)
+    shape(fabric, line, () => ell(32.5, 57, 4.2, 10, 0.38));
+
+    // right flipper: waves when happy
+    const wv = s.wave.x * (1.1 + 0.25 * Math.sin(t * 11));
+    ctx.save();
+    ctx.translate(66, 50);
+    ctx.rotate(-0.38 - wv);
+    shape(fabric, line, () => ell(0, 7, 4.2, 10));
+    ctx.restore();
+
+    // body + belly
+    shape(fabric, line, () => ell(50, 59, 18.5, 15));
+    shape(cream, creamLine, () => ell(50, 61, 11, 11.5));
+    // belly fuzz
+    ctx.strokeStyle = light ? c.lo : c.mid;
+    for (const [x, y] of [[46, 56], [53, 58.5], [48.5, 64], [54, 66]] as Pt[]) {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(x + 0.8, y - 0.6, x + 1.6, y);
+      ctx.stroke();
+    }
+
+    // feet
+    for (const fx of [39.5, 60.5]) {
+      shape(accent, line, () => ell(fx, 72, 6.8, 3.8));
+      ctx.strokeStyle = line;
+      for (const d of [-2.2, 0, 2.2]) {
+        ctx.beginPath();
+        ctx.moveTo(fx + d, 69.8);
+        ctx.lineTo(fx + d * 1.1, 71.2);
+        ctx.stroke();
+      }
+    }
+
+    // collar + ring
+    shape(fabric, line, () => {
+      ctx.moveTo(38, 45.5);
+      ctx.quadraticCurveTo(50, 50.5, 62, 45.5);
+      ctx.lineTo(62, 47.8);
+      ctx.quadraticCurveTo(50, 52.8, 38, 47.8);
+      ctx.closePath();
+    });
+    ctx.strokeStyle = c.hi;
+    ctx.beginPath();
+    ctx.arc(50, 51.6, 1.6, 0, TAU);
+    ctx.stroke();
+
+    // ---- head (tilts about the neck) ----
+    ctx.save();
+    ctx.translate(50 + s.tilt.x * 6, 46);
+    ctx.rotate(s.tilt.x);
+    ctx.translate(-50, -46);
+
+    // hood
+    shape(fabric, line, () => {
+      ctx.moveTo(29, 44);
+      ctx.bezierCurveTo(22, 30, 28, 9, 50, 8.5);
+      ctx.bezierCurveTo(72, 9, 78, 30, 71, 44);
+      ctx.quadraticCurveTo(50, 48, 29, 44);
+      ctx.closePath();
+    });
+
+    // face
+    shape(cream, creamLine, () => ell(50, 34.5, 14.5, 11.5));
+
+    // side locks
+    for (const sgn of [-1, 1]) {
+      shape(fabric, line, () => {
+        ctx.moveTo(50 + sgn * 13.5, 28);
+        ctx.quadraticCurveTo(50 + sgn * 17, 38, 50 + sgn * 15.5, 44);
+        ctx.quadraticCurveTo(50 + sgn * 14, 39, 50 + sgn * 11.5, 37);
+        ctx.closePath();
+      });
+    }
+
+    // bangs
+    shape(fabric, line, () => {
+      ctx.moveTo(35.5, 33);
+      ctx.bezierCurveTo(34, 24, 40, 21.5, 50, 21.5);
+      ctx.bezierCurveTo(60, 21.5, 66, 24, 64.5, 33);
+      // soft strands: round each point of the fringe into a scallop
+      const fringe: Pt[] = [[64.5, 33], [62, 29.5], [59.5, 32], [57, 29], [54, 31.6], [51, 29], [48, 31.6], [45, 29], [42, 31.8], [39.5, 29.4], [37.5, 32.4], [35.5, 33]];
+      for (let i = 1; i < fringe.length; i++) {
+        const [x, y] = fringe[i];
+        const [nx, ny] = fringe[Math.min(i + 1, fringe.length - 1)];
+        ctx.quadraticCurveTo(x, y, (x + nx) / 2, (y + ny) / 2);
+      }
+      ctx.closePath();
+    });
+
+    // eyes follow the pointer
+    const gx = ux - 50;
+    const gy = uy - 37;
+    const gl = Math.hypot(gx, gy) || 1;
+    const reach = Math.min(1, gl / 30) * 1.1;
+    const ex = (gx / gl) * reach;
+    const ey = (gy / gl) * reach * 0.8;
+    for (const x of [44, 56]) {
+      if (blink) {
+        ctx.strokeStyle = c.hi;
+        ctx.beginPath();
+        ctx.moveTo(x - 3.2, 37.5);
+        ctx.quadraticCurveTo(x, 39.3, x + 3.2, 37.5);
+        ctx.stroke();
+        continue;
+      }
+      shape(ink, line, () => ell(x, 37.3, 3.3, 3.9));
+      shape(light ? c.edge : c.mid, line, () => ell(x + ex, 37.8 + ey, 2.1, 2.5));
+      ctx.fillStyle = ink;
+      ctx.beginPath();
+      ell(x + ex, 38 + ey, 1, 1.2);
+      ctx.fill();
+      ctx.fillStyle = shine;
+      ctx.beginPath();
+      ell(x + ex - 0.9, 36.6 + ey, 0.75, 0.9);
+      ctx.fill();
+      ctx.beginPath();
+      ell(x + ex + 0.8, 39 + ey, 0.35, 0.4);
+      ctx.fill();
+      // upper lash
+      ctx.strokeStyle = c.hi;
+      ctx.beginPath();
+      ctx.moveTo(x - 3.8, 35.4);
+      ctx.quadraticCurveTo(x, 32.4, x + 3.8, 35.6);
+      ctx.stroke();
+    }
+
+    // blush: hatch marks, stronger when happy
+    ctx.strokeStyle = light ? c.edge : c.mid;
+    ctx.globalAlpha = 0.35 + 0.65 * happy;
+    for (const bx of [39.5, 60.5]) {
+      for (const d of [-1.3, 0, 1.3]) {
+        ctx.beginPath();
+        ctx.moveTo(bx + d - 0.5, 42.6);
+        ctx.lineTo(bx + d + 0.5, 41.4);
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    // mouth: a small smile that opens wide
+    const open = 0.6 + 3.4 * happy;
+    shape(ink, line, () => {
+      ctx.moveTo(47.6, 42.2);
+      ctx.quadraticCurveTo(50, 42.8, 52.4, 42.2);
+      ctx.quadraticCurveTo(51.6, 42.2 + open, 50, 42.2 + open);
+      ctx.quadraticCurveTo(48.4, 42.2 + open, 47.6, 42.2);
+      ctx.closePath();
+    });
+    if (open > 2) {
+      ctx.fillStyle = light ? c.mid : c.edge;
+      ctx.beginPath();
+      ell(50, 42 + open * 0.8, 1.4, open * 0.2);
+      ctx.fill();
+    }
+
+    // the hood's own face
+    for (const x of [42.5, 57.5]) {
+      shape(c.plate, line, () => ell(x, 15.5, 2.6, 2.4));
+      ctx.fillStyle = c.hi;
+      ctx.beginPath();
+      ell(x + ex * 0.4, 15.6 + ey * 0.3, 1, 1);
+      ctx.fill();
+    }
+    shape(accent, line, () => {
+      ctx.moveTo(44.5, 18.6);
+      ctx.quadraticCurveTo(50, 16.8, 55.5, 18.6);
+      ctx.quadraticCurveTo(53, 22.6, 50, 22.8);
+      ctx.quadraticCurveTo(47, 22.6, 44.5, 18.6);
+      ctx.closePath();
+    });
+    ctx.restore(); // head
+
+    // hearts drift up when she's happy
+    if (happy > 0.45) {
+      ctx.strokeStyle = c.hi;
+      for (let i = 0; i < 3; i++) {
+        const ph = (t * 0.45 + i / 3) % 1;
+        const hx = 71 + i * 4 + Math.sin((ph + i) * 6) * 1.5;
+        const hy = 26 - ph * 18;
+        const sz = 1.4 + i * 0.3;
+        ctx.globalAlpha = Math.sin(ph * Math.PI) * (happy - 0.45) * 1.8;
+        ctx.beginPath();
+        ctx.moveTo(hx, hy + sz);
+        ctx.bezierCurveTo(hx - sz * 2, hy - sz * 0.2, hx - sz, hy - sz * 1.6, hx, hy - sz * 0.5);
+        ctx.bezierCurveTo(hx + sz, hy - sz * 1.6, hx + sz * 2, hy - sz * 0.2, hx, hy + sz);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+
+    const fs = fontSize(w);
+    text(f, "HELLO, WORLD", 12, 14, c.edge, fs);
+    text(f, happy > 0.55 ? "mood ♥ happy" : "mood · calm", 12, h - 14, happy > 0.55 ? c.hi : c.edge, fs);
+    text(f, "come closer →", w - 12, h - 14, c.edge, fs, "right");
+  },
+});
+
 export const sketches = {
+  penguin,
   contour,
   schematic,
   tray,
