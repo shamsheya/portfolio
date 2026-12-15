@@ -10,7 +10,10 @@ import { TechIcon } from "@/components/icons";
 import { ProjectMark } from "@/components/marks";
 import { certifications, experience, profile, projects, skills, trayCards } from "@/content";
 
-const container = "mx-auto w-full max-w-6xl px-5 sm:px-8";
+// Full-width layout: content runs edge to edge with generous side padding.
+const container = "w-full px-5 sm:px-8 lg:px-12 xl:px-16";
+// Keeps a 5:4 figure no taller than the viewport (minus header + caption).
+const fitScreen = "w-full md:justify-self-end md:max-w-[calc((100svh-8rem)*1.25)]";
 
 function SectionHead({ index, title, note }: { index: string; title: string; note?: string }) {
   return (
@@ -61,7 +64,7 @@ export default function Home() {
 
       <main id="top" className="flex-1">
         {/* ---------- 00 Hero ---------- */}
-        <section className={`${container} grid items-center gap-12 py-16 md:grid-cols-[5fr_6fr] md:py-24`}>
+        <section className={`${container} grid items-center gap-12 py-16 md:min-h-[calc(100svh-3rem)] md:grid-cols-[5fr_6fr] md:py-12`}>
           <div className="flex flex-col gap-7">
             <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-edge">
               <span className="relative inline-block size-1.5 bg-hi" aria-hidden="true" />
@@ -78,7 +81,7 @@ export default function Home() {
               <TextLink href={profile.links.linkedin}>LinkedIn ↗</TextLink>
             </div>
           </div>
-          <figure className="border border-lo">
+          <figure className={`${fitScreen} border border-lo`}>
             <Figure
               name="contour"
               label="A field of contour lines; a ridge rises through it wherever the pointer moves."
@@ -94,7 +97,7 @@ export default function Home() {
         <section id="stack" className={`${container} scroll-mt-16 py-16`}>
           <SectionHead index="01" title="Skills & Stack" note={`${skills.reduce((n, s) => n + s.items.length, 0)} entries`} />
           <div className="grid gap-12 md:grid-cols-2">
-            <figure className="order-2 border border-lo md:order-1">
+            <figure className="order-2 w-full border border-lo md:order-1 md:max-w-[calc((100svh-8rem)*1.25)]">
               <Figure
                 name="schematic"
                 label="A signal-flow schematic of the stack: languages feed UI, API and storage blocks that ship to the cloud; pointing at a block lights its wires."
@@ -132,7 +135,7 @@ export default function Home() {
         {/* ---------- 02 Work ---------- */}
         <section id="work" className={`${container} scroll-mt-16 py-16`}>
           <SectionHead index="02" title="Selected Work" note={`${projects.length} projects`} />
-          <div className="grid gap-px border border-mid bg-mid md:grid-cols-2">
+          <div className="grid gap-px border border-mid bg-mid md:grid-cols-2 2xl:grid-cols-4">
             {projects.map((p, i) => (
               <article key={p.title} className="group flex flex-col bg-plate">
                 <div className="border-b border-lo">
@@ -200,7 +203,7 @@ export default function Home() {
                 </ol>
               </div>
             </div>
-            <figure className="self-start border border-lo">
+            <figure className={`${fitScreen} self-start border border-lo`}>
               <Figure
                 name="tray"
                 data={trayCards}
@@ -220,7 +223,11 @@ export default function Home() {
           <div className="flex flex-col gap-6">
             <span className="font-mono text-[11px] text-edge">04 — Contact</span>
             <p className="max-w-sm text-2xl font-medium tracking-tight">
-              Let&apos;s plug in. <span className="text-edge">Open to roles, collaborations and good problems.</span>
+              Currently seeking opportunities.{" "}
+              <span className="text-edge">
+                I&apos;m looking for internships and entry-level roles where I can build real products and keep
+                learning.
+              </span>
             </p>
             <CopyEmail email={profile.email} />
             <div className="flex gap-5">
@@ -229,7 +236,7 @@ export default function Home() {
               <TextLink href={`mailto:${profile.email}`}>Email ↗</TextLink>
             </div>
           </div>
-          <div className="mx-auto w-full max-w-sm">
+          <div className="w-full max-w-md md:justify-self-end">
             <Figure
               name="carrier"
               label="An oscilloscope trace; moving across changes its frequency and moving up or down changes its amplitude."
