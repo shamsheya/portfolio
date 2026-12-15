@@ -1,69 +1,222 @@
-import Image from "next/image";
+import type { ReactNode } from "react";
+import {
+  CopyEmail,
+  IntensityProvider,
+  IntensitySlider,
+  ThemeToggle,
+} from "@/components/controls";
+import { Figure } from "@/components/figure";
+import { certifications, experience, profile, projects, skills } from "@/content";
+
+const container = "mx-auto w-full max-w-6xl px-5 sm:px-8";
+
+function SectionHead({ index, title, note }: { index: string; title: string; note?: string }) {
+  return (
+    <div className="mb-10 flex items-baseline justify-between gap-6 border-b border-lo pb-3">
+      <h2 className="flex items-baseline gap-4 text-sm font-medium tracking-tight">
+        <span className="font-mono text-[11px] text-edge">{index}</span>
+        {title}
+      </h2>
+      {note && <span className="font-mono text-[11px] text-edge">{note}</span>}
+    </div>
+  );
+}
+
+function TextLink({ href, children }: { href: string; children: ReactNode }) {
+  const external = href.startsWith("http");
+  return (
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className="font-mono text-xs text-edge underline decoration-mid underline-offset-4 transition-colors hover:text-hi hover:decoration-hi"
+    >
+      {children}
+    </a>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <IntensityProvider>
+      {/* ---------- Header ---------- */}
+      <header className="sticky top-0 z-10 border-b border-lo bg-plate/85 backdrop-blur-sm">
+        <div className={`${container} flex h-12 items-center justify-between gap-4`}>
+          <a href="#top" className="font-mono text-xs tracking-tight">
+            syed<span className="text-edge">.shamsheya</span>
+          </a>
+          <nav className="hidden gap-6 font-mono text-[11px] uppercase tracking-wider text-edge md:flex">
+            <a href="#stack" className="hover:text-hi">Stack</a>
+            <a href="#work" className="hover:text-hi">Work</a>
+            <a href="#log" className="hover:text-hi">Log</a>
+            <a href="#contact" className="hover:text-hi">Contact</a>
+          </nav>
+          <div className="flex items-center gap-4">
+            <IntensitySlider />
+            <ThemeToggle />
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+      </header>
+
+      <main id="top" className="flex-1">
+        {/* ---------- 00 Hero ---------- */}
+        <section className={`${container} grid items-center gap-12 py-16 md:grid-cols-[5fr_6fr] md:py-24`}>
+          <div className="flex flex-col gap-7">
+            <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-edge">
+              <span className="relative inline-block size-1.5 bg-hi" aria-hidden="true" />
+              {profile.availability}
+            </p>
+            <div className="flex flex-col gap-3">
+              <h1 className="text-4xl font-medium tracking-tight sm:text-5xl">{profile.name}</h1>
+              <p className="text-lg text-edge">{profile.role}</p>
+            </div>
+            <p className="max-w-md leading-relaxed text-edge">{profile.summary}</p>
+            <div className="flex flex-wrap gap-5">
+              <TextLink href="#work">Selected work ↓</TextLink>
+              <TextLink href={profile.links.github}>GitHub ↗</TextLink>
+              <TextLink href={profile.links.linkedin}>LinkedIn ↗</TextLink>
+            </div>
+          </div>
+          <figure className="border border-lo">
+            <Figure
+              name="terrain"
+              play
+              label="Eighty-one pillars on a plinth that rise around the pointer."
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+            <figcaption className="flex justify-between border-t border-lo px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-edge">
+              <span>fig. 00 — terrain</span>
+              <span>move the pointer</span>
+            </figcaption>
+          </figure>
+        </section>
+
+        {/* ---------- 01 Stack ---------- */}
+        <section id="stack" className={`${container} scroll-mt-16 py-16`}>
+          <SectionHead index="01" title="Skills & Stack" note={`${skills.reduce((n, s) => n + s.items.length, 0)} entries`} />
+          <div className="grid gap-12 md:grid-cols-2">
+            <figure className="order-2 border border-lo md:order-1">
+              <Figure name="keyboard" label="A sixty-key board; the key under the pointer sinks and its neighbours follow." />
+            </figure>
+            <dl className="order-1 flex flex-col md:order-2">
+              {skills.map((s, i) => (
+                <div key={s.group} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-lo py-4 first:pt-0">
+                  <span className="font-mono text-[11px] text-edge">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <dt className="mb-2 text-sm">{s.group}</dt>
+                    <dd className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-edge">
+                      {s.items.map((it) => (
+                        <span key={it}>{it}</span>
+                      ))}
+                    </dd>
+                  </div>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* ---------- 02 Work ---------- */}
+        <section id="work" className={`${container} scroll-mt-16 py-16`}>
+          <SectionHead index="02" title="Selected Work" note={`${projects.length} projects`} />
+          <div className="grid gap-px border border-mid bg-mid md:grid-cols-2">
+            {projects.map((p, i) => (
+              <article key={p.title} className="group flex flex-col bg-plate">
+                <div className="border-b border-lo">
+                  <Figure name={p.figure} play label={p.figureLabel} />
+                </div>
+                <div className="flex flex-1 flex-col gap-4 p-6">
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-mono text-[11px] text-edge">P.{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="font-medium tracking-tight">{p.title}</h3>
+                  </div>
+                  <p className="text-sm leading-relaxed text-edge">{p.description}</p>
+                  <ul className="mt-auto flex flex-wrap gap-2" aria-label="Stack">
+                    {p.stack.map((t) => (
+                      <li key={t} className="border border-lo px-2 py-0.5 font-mono text-[10px] text-edge">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="flex gap-5 border-t border-lo pt-4">
+                    {p.github && <TextLink href={p.github}>GitHub ↗</TextLink>}
+                    {p.live && <TextLink href={p.live}>Live ↗</TextLink>}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ---------- 03 Log ---------- */}
+        <section id="log" className={`${container} scroll-mt-16 py-16`}>
+          <SectionHead index="03" title="Experience & Credentials" />
+          <div className="grid gap-12 md:grid-cols-[6fr_5fr]">
+            <div className="flex flex-col gap-12">
+              <div>
+                <h3 className="mb-3 font-mono text-[11px] uppercase tracking-wider text-edge">Experience</h3>
+                <ol>
+                  {experience.map((e) => (
+                    <li key={e.role} className="flex flex-col gap-1 border-t border-lo py-4 sm:flex-row sm:justify-between sm:gap-6">
+                      <div>
+                        <p className="text-sm">{e.role}</p>
+                        <p className="text-sm text-edge">{e.detail}</p>
+                      </div>
+                      <span className="font-mono text-xs text-edge">{e.org}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div>
+                <h3 className="mb-3 font-mono text-[11px] uppercase tracking-wider text-edge">Certifications</h3>
+                <ol>
+                  {certifications.map((c, i) => (
+                    <li key={c.name} className="grid grid-cols-[2.5rem_1fr_auto] gap-x-4 border-t border-lo py-3 text-sm">
+                      <span className="font-mono text-[11px] text-edge">C.{String(i + 1).padStart(2, "0")}</span>
+                      <span>{c.name}</span>
+                      <span className="font-mono text-xs text-edge">{c.issuer}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+            <figure className="self-start border border-lo">
+              <Figure name="riffle" label="A tray of eight index cards; point at one or use the left and right arrow keys to stand it up." />
+              <figcaption className="border-t border-lo px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-edge">
+                fig. 03 — riffle · ← → to browse
+              </figcaption>
+            </figure>
+          </div>
+        </section>
       </main>
-    </div>
+
+      {/* ---------- 04 Contact / footer ---------- */}
+      <footer id="contact" className="scroll-mt-16 border-t border-mid">
+        <div className={`${container} grid items-center gap-12 py-16 md:grid-cols-2`}>
+          <div className="flex flex-col gap-6">
+            <span className="font-mono text-[11px] text-edge">04 — Contact</span>
+            <p className="max-w-sm text-2xl font-medium tracking-tight">
+              Let&apos;s plug in. <span className="text-edge">Open to roles, collaborations and good problems.</span>
+            </p>
+            <CopyEmail email={profile.email} />
+            <div className="flex gap-5">
+              <TextLink href={profile.links.github}>GitHub ↗</TextLink>
+              <TextLink href={profile.links.linkedin}>LinkedIn ↗</TextLink>
+              <TextLink href={`mailto:${profile.email}`}>Email ↗</TextLink>
+            </div>
+          </div>
+          <div className="mx-auto w-full max-w-sm">
+            <Figure name="plug" label="A plug on the floor that draws toward a wall socket as the pointer approaches." />
+          </div>
+        </div>
+        <div className={`${container} flex justify-between border-t border-lo py-4 font-mono text-[10px] uppercase tracking-wider text-edge`}>
+          <span>© 2026 {profile.name}</span>
+          <span>
+            figures:{" "}
+            <a href="https://hairline.lucasmarkes.com" className="underline decoration-mid underline-offset-2 hover:text-hi">
+              hairline
+            </a>
+          </span>
+        </div>
+      </footer>
+    </IntensityProvider>
   );
 }

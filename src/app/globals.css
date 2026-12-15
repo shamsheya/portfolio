@@ -1,26 +1,94 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Dark is the default; `data-theme="light"` on <html> switches. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --hairline-plate: #09090b;
+  --hairline-hi: #c8c8cd; /* softened from #f4f4f5 — easier on the eyes on near-black */
+  --hairline-edge: #71717a;
+  --hairline-mid: #3f3f46;
+  --hairline-lo: #27272a;
+  --hairline-stroke: 0.9;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --hairline-plate: #f2f2f0; /* off-white instead of pure #fff */
+  --hairline-hi: #232327;
+  --hairline-edge: #a4a4ac;
+  --hairline-mid: #c3c3c9;
+  --hairline-lo: #e0e0e4;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-plate: var(--hairline-plate);
+  --color-hi: var(--hairline-hi);
+  --color-edge: var(--hairline-edge);
+  --color-mid: var(--hairline-mid);
+  --color-lo: var(--hairline-lo);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--hairline-plate);
+  color: var(--hairline-hi);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+::selection {
+  background: var(--hairline-hi);
+  color: var(--hairline-plate);
+}
+
+:focus-visible {
+  outline: 1px solid var(--hairline-hi);
+  outline-offset: 3px;
+}
+
+/* Range input drawn as a hairline track with a small square thumb. */
+input[type="range"].hairline-range {
+  appearance: none;
+  background: transparent;
+  height: 16px;
+  cursor: pointer;
+}
+input[type="range"].hairline-range::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--hairline-mid);
+}
+input[type="range"].hairline-range::-moz-range-track {
+  height: 1px;
+  background: var(--hairline-mid);
+}
+input[type="range"].hairline-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  margin-top: -4px;
+  background: var(--hairline-plate);
+  border: 1px solid var(--hairline-hi);
+}
+input[type="range"].hairline-range::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border-radius: 0;
+  background: var(--hairline-plate);
+  border: 1px solid var(--hairline-hi);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
 }
