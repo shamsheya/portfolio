@@ -2,6 +2,8 @@
 
 Full-Stack Developer & AI Systems Builder. A minimalist, hairline-style developer portfolio with original, pointer-reactive canvas figures.
 
+**Live:** https://portfolio-psi-five.vercel.app
+
 **Stack:** Next.js (App Router) · TypeScript · Tailwind CSS · HTML5 Canvas
 
 ## Features
