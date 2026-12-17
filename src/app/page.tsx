@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ContactFrame } from "@/components/contact-frame";
 import {
   CopyEmail,
   IntensityProvider,
@@ -66,8 +67,7 @@ export default function Home() {
         {/* ---------- 00 Hero ---------- */}
         <section className={`${container} grid items-center gap-12 py-16 md:min-h-[calc(100svh-3rem)] md:grid-cols-[5fr_6fr] md:py-12`}>
           <div className="flex flex-col gap-7">
-            <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-edge">
-              <span className="relative inline-block size-1.5 bg-hi" aria-hidden="true" />
+            <p className="font-mono text-[11px] uppercase tracking-wider text-edge">
               {profile.availability}
             </p>
             <div className="flex flex-col gap-3">
@@ -135,7 +135,7 @@ export default function Home() {
         {/* ---------- 02 Work ---------- */}
         <section id="work" className={`${container} scroll-mt-16 py-16`}>
           <SectionHead index="02" title="Selected Work" note={`${projects.length} projects`} />
-          <div className="grid gap-px border border-mid bg-mid md:grid-cols-2 2xl:grid-cols-4">
+          <div className="grid gap-px border border-mid bg-mid lg:grid-cols-3">
             {projects.map((p, i) => (
               <article key={p.title} className="group flex flex-col bg-plate">
                 <div className="border-b border-lo">
@@ -237,10 +237,7 @@ export default function Home() {
             </div>
           </div>
           <div className="w-full max-w-md md:justify-self-end">
-            <Figure
-              name="carrier"
-              label="An oscilloscope trace; moving across changes its frequency and moving up or down changes its amplitude."
-            />
+            <ContactFrame email={profile.email} endpoint={profile.formEndpoint} />
           </div>
         </div>
         <div className={`${container} flex justify-between border-t border-lo py-4 font-mono text-[10px] uppercase tracking-wider text-edge`}>

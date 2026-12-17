@@ -8,6 +8,11 @@ export const profile = {
     "Building real-time collaborative systems, full-stack web platforms, and agentic workflows.",
   availability: "Open to internships & full-time roles",
   email: "syedshamsheya26@gmail.com",
+  // Contact form target: FormSubmit forwards each note to this inbox. The very
+  // first note triggers a confirmation email; nothing is delivered until its
+  // link is clicked. That email also offers a random alias to use in place of
+  // the address here. Set to undefined to open the visitor's mail app instead.
+  formEndpoint: "https://formsubmit.co/ajax/syedshamsheya26@gmail.com" as string | undefined,
   links: {
     github: "https://github.com/Shamsheya",
     linkedin: "https://www.linkedin.com/in/syed-shamsheya-725087386/",
@@ -57,16 +62,6 @@ export const projects: {
     live: "#",
   },
   {
-    title: "Degrees — AI Graph & Pathfinding Visualizer",
-    description:
-      "Finds the shortest chain of connections between two people with breadth-first search, and visualises the frontier as it expands.",
-    stack: ["Python", "BFS", "Graph Search"],
-    figure: "frontier",
-    mark: "degrees",
-    figureLabel: "A breadth-first search spreading across a graph to the node under the pointer, then tracing the shortest path.",
-    github: "#",
-  },
-  {
     title: "CareerCraft & Web Platforms",
     description:
       "Responsive career-guidance and marketing sites built from hand-written HTML, CSS and JavaScript, tuned for every viewport.",
@@ -95,7 +90,6 @@ export const experience = [
 export const certifications = [
   { name: "Agentic AI Foundations Associate", issuer: "Oracle" },
   { name: "CS50P — Introduction to Programming with Python", issuer: "Harvard" },
-  { name: "CS50x — Introduction to Computer Science", issuer: "Harvard" },
   { name: "Software Engineering Intern Certificate", issuer: "HackerRank" },
 ];
 

@@ -9,7 +9,8 @@ Full-Stack Developer & AI Systems Builder. A minimalist, hairline-style develope
 ## Features
 
 - Dark / light theme driven by six `--hairline-*` CSS tokens, saved per visitor
-- Eight original interactive figures, written from scratch in `src/components/sketches.ts`: contour field, signal-flow schematic, index-card tray, pub/sub broadcast, editor, breadth-first search, responsive reflow and oscilloscope
+- Six original interactive figures, written from scratch in `src/components/sketches.ts`: penguin-hoodie character, signal-flow schematic, index-card tray, pub/sub broadcast, editor and responsive reflow
+- Contact panel with a quick-note form and a steerable SVG signal beacon (notes are delivered by FormSubmit; change `formEndpoint` in `src/content.ts`)
 - Outline tech logos and isometric project marks
 - Page-wide `intensity` slider that tunes every figure in real time
 - Keyboard navigation, `prefers-reduced-motion` support, single-column mobile layout

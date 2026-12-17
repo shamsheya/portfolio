@@ -23,6 +23,16 @@
   --hairline-lo: #e0e0e4;
 }
 
+/* Contact panel: true black in the dark theme. */
+.contact-frame {
+  --frame-bg: #000;
+  --frame-line: rgba(255, 255, 255, 0.18);
+}
+[data-theme="light"] .contact-frame {
+  --frame-bg: var(--hairline-plate);
+  --frame-line: var(--hairline-mid);
+}
+
 @theme inline {
   --color-plate: var(--hairline-plate);
   --color-hi: var(--hairline-hi);

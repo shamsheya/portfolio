@@ -105,41 +105,7 @@ function LabMark() {
   );
 }
 
-/* --- P.03 Degrees: graph nodes, the shortest path lit --- */
-function DegreesMark() {
-  const n: Record<string, V3> = {
-    a: [-4, -1, 0],
-    b: [-1, -4, 0],
-    c: [-0.5, 0, 0],
-    d: [3, -2, 0],
-    e: [2, 3, 0],
-  };
-  const top = (k: string, h: number): V3 => [n[k][0] + 0.4, n[k][1] + 0.4, h];
-  const h: Record<string, number> = { a: 1, b: 0.8, c: 1.6, d: 0.8, e: 2.2 };
-  // back-to-front by x+y
-  const order = Object.keys(n).sort((p, q) => n[p][0] + n[p][1] - (n[q][0] + n[q][1]));
-  const lit = new Set(["a", "c", "e"]);
-  return (
-    <Frame label="Logo: a graph of nodes with the shortest path lit">
-      <Line a={top("a", 0)} b={top("b", 0)} dash />
-      <Line a={top("b", 0)} b={top("d", 0)} dash />
-      <Line a={top("c", 0)} b={top("d", 0)} dash />
-      <Line a={top("a", 0)} b={top("c", 0)} tone="edge" />
-      <Line a={top("c", 0)} b={top("e", 0)} tone="edge" />
-      {order.map((k) =>
-        lit.has(k) ? (
-          <Lift key={k}>
-            <Box at={n[k]} size={[0.8, 0.8, h[k]]} lit />
-          </Lift>
-        ) : (
-          <Box key={k} at={n[k]} size={[0.8, 0.8, h[k]]} />
-        ),
-      )}
-    </Frame>
-  );
-}
-
-/* --- P.04 CareerCraft: ascending steps, the top one lit --- */
+/* --- P.03 CareerCraft: ascending steps, the top one lit --- */
 function CareerMark() {
   return (
     <Frame label="Logo: three ascending steps, the highest lit">
@@ -155,7 +121,6 @@ function CareerMark() {
 export const projectMarks = {
   auction: AuctionMark,
   lab: LabMark,
-  degrees: DegreesMark,
   career: CareerMark,
 } as const;
 
